@@ -13,6 +13,7 @@ import { useIntl } from "react-intl";
 import { ProblemCard } from "../ProblemCard/ProblemCard";
 import { sortProblems } from "../utils";
 import styles from "./ProblemsList.module.css";
+import { StripeWebhookSummary } from "./StripeWebhookSummary";
 
 const MAX_VISIBLE_PROBLEMS = 3;
 
@@ -82,6 +83,7 @@ export const ProblemsList = ({
     <>
       {showInline && (
         <div className={styles.problemsContainer}>
+          <StripeWebhookSummary problems={sorted} />
           {visible.map((problem, index) => (
             <ProblemCard
               key={
@@ -137,6 +139,7 @@ export const ProblemsList = ({
             })}
           </DashboardModal.Header>
           <div className={styles.popupProblemsList}>
+            <StripeWebhookSummary problems={sorted} />
             {sorted.map((problem, index) => (
               <ProblemCard
                 key={

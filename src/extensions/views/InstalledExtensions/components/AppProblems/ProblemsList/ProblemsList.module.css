@@ -31,3 +31,25 @@
   max-height: 60vh;
   padding: 0 24px 24px;
 }
+
+.stripeSummary {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--mu-colors-border-default1);
+}
+
+.stripeSummary p,
+.stripeSummary ul {
+  margin: 8px 0;
+}
+
+.stripeSummary ul {
+  padding-left: 20px;
+}
+
+.stripeSummary a {
+  color: inherit;
+  text-decoration: underline;
+}

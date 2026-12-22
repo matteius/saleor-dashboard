@@ -15456,6 +15456,21 @@
     "context": "error message",
     "string": "Promo code already exists"
   },
+  "stripeLegacyCause": {
+    "string": "Stripe sent events to a previous installation. Repeated deliveries can produce several reports for one webhook. These reports alone do not indicate failed payments."
+  },
+  "stripeLegacyCounts": {
+    "string": "({reports, plural, one {# report} other {# reports}}, {deliveries, plural, one {# delivery} other {# deliveries}})"
+  },
+  "stripeLegacyLink": {
+    "string": "Open Stripe webhooks"
+  },
+  "stripeLegacySteps": {
+    "string": "In Stripe, match the configurationId above in the destination URL. Verify the account, mode and current channel configuration before disabling an old destination. Confirm new events reach the current webhook. Dismissing a report here only hides the warning."
+  },
+  "stripeLegacySummary": {
+    "string": "Old Stripe webhooks · {count, plural, one {# configuration} other {# configurations}}"
+  },
   "suAexp": {
     "context": "aria label for list view button",
     "string": "List view"
