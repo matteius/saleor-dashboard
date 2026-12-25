@@ -5,7 +5,7 @@ import { RichTextContext } from "@dashboard/utils/richText/context";
 import useRichText from "@dashboard/utils/richText/useRichText";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type ReactNode, useMemo } from "react";
-import { FormProvider, type SubmitHandler, useForm, useWatch } from "react-hook-form";
+import { FormProvider, type Resolver , type SubmitHandler, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 import {
@@ -39,7 +39,7 @@ export const DiscountCreateForm = ({ children, onSubmit }: DiscountCreateFormPro
   const methods = useForm<DiscoutFormData>({
     mode: "onBlur",
     values: initialFormValues,
-    resolver: zodResolver(getValidationSchema(intl)),
+    resolver: zodResolver(getValidationSchema(intl)) as Resolver<DiscoutFormData>,
   });
   const currentValues = useWatch({ control: methods.control });
   const discountType = (currentValues?.type ?? initialFormValues.type) as PromotionTypeEnum;

@@ -7,18 +7,17 @@ export const getValidationSchema = (intl: IntlShape) => {
     .object({
       name: z
         .string({
-          required_error: intl.formatMessage(commonMessages.requiredField),
+          error: intl.formatMessage(commonMessages.requiredField),
         })
         .min(1, intl.formatMessage(commonMessages.requiredField)),
       linkType: z
         .string({
-          required_error: intl.formatMessage(commonMessages.requiredField),
-          invalid_type_error: intl.formatMessage(commonMessages.requiredField),
+          error: intl.formatMessage(commonMessages.requiredField),
         })
         .min(1, intl.formatMessage(commonMessages.requiredField)),
       linkValue: z
         .string({
-          required_error: intl.formatMessage(commonMessages.requiredField),
+          error: intl.formatMessage(commonMessages.requiredField),
         })
         .min(1, intl.formatMessage(commonMessages.requiredField)),
     })

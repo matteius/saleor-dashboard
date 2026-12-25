@@ -14,6 +14,7 @@ import getMenuErrorMessage from "@dashboard/utils/errors/menu";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Box, DynamicCombobox, Input, Text } from "@saleor/macaw-ui-next";
 import { useEffect, useRef } from "react";
+import { type Resolver } from "react-hook-form";
 import { Controller, useForm } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
 
@@ -53,7 +54,7 @@ export const MenuItemDialog = ({
   const { handleSubmit, control, watch, formState, setValue, reset, clearErrors } =
     useForm<MenuItemDialogFormData>({
       defaultValues: defaultInitial,
-      resolver: zodResolver(getValidationSchema(intl)),
+      resolver: zodResolver(getValidationSchema(intl)) as Resolver<MenuItemDialogFormData>,
     });
 
   const linkType = watch("linkType");

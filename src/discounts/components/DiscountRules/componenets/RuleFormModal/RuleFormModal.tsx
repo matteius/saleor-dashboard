@@ -8,6 +8,7 @@ import { type Rule } from "@dashboard/discounts/models/Rule";
 import { buttonMessages } from "@dashboard/intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type ReactNode, useRef } from "react";
+import { type Resolver } from "react-hook-form";
 import { FormProvider, useForm } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
 
@@ -36,7 +37,7 @@ export const RuleFormModal = ({
   const { discountType } = useDiscountRulesContext();
   const methods = useForm<Rule>({
     mode: "onBlur",
-    resolver: zodResolver(getValidationSchema(intl)),
+    resolver: zodResolver(getValidationSchema(intl)) as Resolver<Rule>,
     values: initialFormValues || getDefaultValue(discountType),
   });
   const isSubmitting = confirmButtonState === "loading";

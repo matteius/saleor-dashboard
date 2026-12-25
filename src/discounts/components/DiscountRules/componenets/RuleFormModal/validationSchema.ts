@@ -28,8 +28,7 @@ const option = z.object({ label: z.string(), value: z.string() });
 const rewardValueRequired = (intl: IntlShape) =>
   z
     .number({
-      required_error: intl.formatMessage(validationMessages.rewardValueRequired),
-      invalid_type_error: intl.formatMessage(validationMessages.rewardValueRequired),
+      error: intl.formatMessage(validationMessages.rewardValueRequired),
     })
     .gt(0, intl.formatMessage(validationMessages.rewardValueRequired));
 const getDefaultSchema = (intl: IntlShape) =>
@@ -41,8 +40,7 @@ const getDefaultSchema = (intl: IntlShape) =>
     channel: z.object(
       { label: z.string(), value: z.string() },
       {
-        required_error: intl.formatMessage(validationMessages.channelRequired),
-        invalid_type_error: intl.formatMessage(validationMessages.channelRequired),
+        error: intl.formatMessage(validationMessages.channelRequired),
       },
     ),
     conditions: z.array(

@@ -10,7 +10,7 @@ export const getValidationSchema = (intl: IntlShape, transactions: TransactionIt
       transationId: z.string().min(1, {
         message: intl.formatMessage(validationMessages.transactionIdRequired),
       }),
-      amount: z.coerce.number().positive({
+      amount: z.coerce.number<number>().positive({
         message: intl.formatMessage(validationMessages.amountRequired),
       }),
       reason: z.string(),
