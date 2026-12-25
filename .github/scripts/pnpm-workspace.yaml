@@ -4,3 +4,7 @@ packages: []
 # Skip the release-age cooldown for the CLI - we own it, and it is pinned exactly.
 minimumReleaseAgeExclude:
   - "@saleor/cli@1.42.2"
+
+overrides:
+  "form-data@3": "3.0.5"
+  "http-cache-semantics@4": "4.3.0"
